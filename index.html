@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportyStyle - Tienda Virtual</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.auth0.com/js/auth0-spa-js/2.0/auth0-spa-js.production.js"></script>
+</head>
+<body>
+    <header>
+        <h1>SportyStyle 👟</h1>
+        <div id="auth-section">
+            <button id="btn-login">Iniciar Sesión</button>
+            <div id="user-info" class="hidden">
+                <span id="welcome-msg"></span>
+                <button id="btn-logout">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="productos">
+            <h2>Nuestros Productos</h2>
+            <div class="grid-productos">
+                <div class="producto">
+                    <img src="https://via.placeholder.com/150" alt="Camiseta">
+                    <h3>Camiseta Pro-Dry</h3>
+                    <p>Ideal para running de alta intensidad.</p>
+                    <p class="precio">$15.990</p>
+                    <button onclick="agregarAlCarrito('Camiseta Pro-Dry', 15990)">Agregar al carrito</button>
+                </div>
+                <div class="producto">
+                    <img src="https://via.placeholder.com/150" alt="Pantalón">
+                    <h3>Pantalón Jogger Zen</h3>
+                    <p>Máxima comodidad para yoga o gym.</p>
+                    <p class="precio">$22.990</p>
+                    <button onclick="agregarAlCarrito('Pantalón Jogger Zen', 22990)">Agregar al carrito</button>
+                </div>
+                <div class="producto">
+                    <img src="https://via.placeholder.com/150" alt="Accesorio">
+                    <h3>Mat de Yoga Grip</h3>
+                    <p>Superficie antideslizante profesional.</p>
+                    <p class="precio">$12.500</p>
+                    <button onclick="agregarAlCarrito('Mat de Yoga Grip', 12500)">Agregar al carrito</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="carrito-seccion">
+            <h2>Tu Carrito 🛒</h2>
+            <div id="lista-carrito"></div>
+            <p><strong>Total: $<span id="total-precio">0</span></strong></p>
+        </section>
+
+        <section id="pago-seccion">
+            <h2>Datos de Envío</h2>
+            <form id="form-pago">
+                <input type="text" id="nombre" placeholder="Nombre completo" required>
+                <input type="email" id="email" placeholder="Correo electrónico (@)" required>
+                <input type="text" id="telefono" placeholder="Teléfono (solo números)" required>
+                <input type="text" id="direccion" placeholder="Dirección de envío" required>
+                <button type="submit">Finalizar Compra</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="confirmacion" class="hidden">
+        <h2>¡Gracias por tu compra! 🎉</h2>
+        <div id="detalle-pedido"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
